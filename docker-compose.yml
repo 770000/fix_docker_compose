@@ -2,26 +2,26 @@ services:
   redis:
     image: redis:7-alpine
     ports:
-      - "6379:???"
+      - "6379:6379"
 
-  ???:
+  catalog:
     build: ./services/catalog
     ports:
-      - "5001:???"
+      - "5001:5001"
     environment:
       - PORT=5001
 
   orders:
-    build: ./services/???
+    build: ./services/orders
     ports:
       - "5002:5002"
     environment:
       - PORT=5002
-      - CATALOG_URL=???
+      - CATALOG_URL=http://catalog:5001
       - NOTIFIER_URL=http://notifier:5003
       - REDIS_URL=redis://redis:6379/0
     depends_on:
-      - ???
+      - redis
       - catalog
       - notifier
 
@@ -30,7 +30,7 @@ services:
     ports:
       - "5003:5003"
     environment:
-      - PORT=???
-      - REDIS_URL=???
+      - PORT=5003
+      - REDIS_URL=redis://redis:6379/0
     depends_on:
       - redis
