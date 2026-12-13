@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Заказы</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    h1, h2 { margin-bottom: 0.5rem; }
+    form { display: grid; gap: 0.6rem; margin: 1rem 0 2rem; }
+    input, select, button { padding: 0.5rem; font-size: 1rem; }
+    button { cursor: pointer; }
+    .ok { color: green; }
+    .err { color: crimson; }
+    ul { padding-left: 1.2rem; }
+    li { margin: 0.35rem 0; }
+  </style>
+</head>
+<body>
+  <h1>Учебный магазин</h1>
+  <p>catalog → orders → Redis → notifier</p>
+
+  {% if message %}<p class="ok">{{ message }}</p>{% endif %}
+  {% if error %}<p class="err">{{ error }}</p>{% endif %}
+
+  <h2>Новый заказ</h2>
+  <form method="post" action="/create">
+    <label>Имя <input name="customer" required placeholder="Анна" /></label>
+    <label>Товар
+      <select name="product" required>
+        {% for p in products %}
+          <option value="{{ p.sku }}">{{ p.name }} — {{ p.price }} ₽</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Количество <input name="quantity" type="number" min="1" value="1" required /></label>
+    <button type="submit">Создать заказ</button>
+  </form>
+
+  <h2>Заказы</h2>
+  {% if orders %}
+    <ul>
+      {% for o in orders %}
+        <li>#{{ o.id }} — {{ o.customer }}: {{ o.product_name }} × {{ o.quantity }} = {{ o.total }} ₽</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Пока пусто</p>
+  {% endif %}
+
+  <h2>Уведомления</h2>
+  {% if notifications %}
+    <ul>
+      {% for n in notifications %}
+        <li>{{ n.message }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Пока пусто</p>
+  {% endif %}
+</body>
+</html>
